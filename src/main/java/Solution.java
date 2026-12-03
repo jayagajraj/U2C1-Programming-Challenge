@@ -6,14 +6,18 @@ public class Solution {
 
     public Solution() {}
 
+
     public String everyOtherChar(String str) {
         //implement code here
-        String newStr = "blkh";
-        for (int i = 0; i <= str.length()-1; i++){
-                 // += str.substring(i , i++);
+        String newStr = "";
+     
+       for (int iOne = 0 ; iOne < str.length(); iOne+=2){
+            if(!str.substring(iOne,iOne+1).equals(" ")){
+                newStr += str.substring(iOne, iOne+1);
             }
-
-        return newStr;
+            
+       }
+         return newStr;
     }
 
     public int halvingSteps(int num) {
@@ -29,36 +33,31 @@ public class Solution {
 
     public double factorial(int num) {
         //implement code here
-         int numFact = num;
-        for (int i = num; num > 0; num--){
-            while (num == 0){
-            return 1; }
-            num--;
-            numFact= numFact*num;
+        double placeNum = num;
+        while (num == 0){
+            return 1.0; }
+            while ( num > 1 ){
+                num--;
+                placeNum*=num;
             }
-        return numFact;
+            return placeNum;
     }
 
     public String rightTriangle(int rows, String symbol) {
         //implement code here
+        String tri = "";
         for (int row = 1; row <= rows; row++){
-            for (int col = row; col <= rows; col++){
-                System.out.print(symbol );
-                }
-                System.out.print("\n");
+            for (int col = 1 ; col <= row; col++){
+                tri+= symbol;
             }
-        
-        return "\n";
-    }
+            tri+="\n";
+        }
 
-
-
-public static void main(String[] args) {
+        return tri;
+        }
+    public static void main(String[] args) {
     Solution s = new Solution();
-   // System.out.println(s.everyOtherChar("Computer"));   // should print Cmue
-  // System.out.println(s.halvingSteps(30));             // should print 4
-  // s.factorial(5);   // returns 120.0   (5 * 4 * 3 * 2 * 1)
-   // s.factorial(0);   // returns 1.0
+             // should print 4
     System.out.print(s.rightTriangle(3, "*"));          // should print a triangle
 }
 }
